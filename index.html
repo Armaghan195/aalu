@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aalu</title>
+<meta name="claude:search" content="A playful 3D scroll-animated home page for a fries and loaded-potato restaurant. Cartoon-shaded 3D fries, loaded bowls and a potato mascot spin on a carousel, and scrolling turns a potato into fries that get loaded up and packed into a blue takeaway box. Bold sky-blue and butter-yellow sections with chunky comic type; like an animated food brand landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="home.css">
+<link rel="preload" as="image" href="assets/aalu-logo.png">
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <img class="gate-logo" src="assets/aalu-logo.png" alt="Aalu" width="937" height="316">
+  <p class="gate-sub">Fries, loaded bowls and, soon, burgers</p>
+  <button class="chunk big" id="enter" type="button">Let’s eat</button>
+  <p class="gate-load" id="gate-load">Heating the fryer…</p>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="Aalu, back to top"><img src="assets/aalu-logo.png" alt="Aalu" width="937" height="316"></a>
+  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <a class="chunk sm" href="order.html">Order now</a>
+</header>
+
+<main>
+  <section class="hero" id="top" data-bg="butter">
+    <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 9 15 11 23 12C15 13 13 15 12 23C11 15 9 13 1 12C9 11 11 9 12 1Z"/></svg>
+    <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 9 15 11 23 12C15 13 13 15 12 23C11 15 9 13 1 12C9 11 11 9 12 1Z"/></svg>
+    <svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 9 15 11 23 12C15 13 13 15 12 23C11 15 9 13 1 12C9 11 11 9 12 1Z"/></svg>
+
+    <div class="burst" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><path d="M100 4 L118 40 L156 18 L150 62 L194 62 L166 94 L198 122 L154 130 L166 174 L124 156 L108 198 L88 160 L50 186 L52 142 L8 140 L36 106 L4 76 L48 68 L36 24 L78 42Z"/></svg>
+      <span>Now open<br><b>DHA Phase 8</b></span>
+    </div>
+
+    <div class="hero-copy">
+      <div class="slides" id="slides" aria-live="polite">
+        <div class="slide on"><h1 class="mega">Garma garam fries</h1><p>Three cuts: house special, Belgian thick cut and skin-on. Crisp outside, fluffy inside.</p></div>
+        <div class="slide"><h2 class="mega">Loaded to the top</h2><p>Four preset bowls and the kumpir, a whole baked potato loaded right up.</p></div>
+        <div class="slide"><h2 class="mega">Crunch for the table</h2><p>Nashville or mild mozzarella sticks and onion rings, with a dip for everyone.</p></div>
+      </div>
+      <div class="hero-ctrl">
+        <button class="chunk icon" type="button" id="prev" aria-label="Previous">←</button>
+        <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+        <button class="chunk icon" type="button" id="next" aria-label="Next">→</button>
+        <a class="chunk" href="order.html">Order for pickup</a>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#how" aria-label="Scroll to how it works"><span></span><span></span></a>
+  </section>
+
+  <section class="how" id="how" data-bg="sky">
+    <div class="how-pin">
+      <svg class="spark s4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 9 15 11 23 12C15 13 13 15 12 23C11 15 9 13 1 12C9 11 11 9 12 1Z"/></svg>
+      <svg class="spark s5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 9 15 11 23 12C15 13 13 15 12 23C11 15 9 13 1 12C9 11 11 9 12 1Z"/></svg>
+      <div class="how-text">
+        <h2 class="mega md">How your aalu happens</h2>
+        <ol class="steps" id="steps">
+          <li class="on"><h3>It starts with an aalu</h3><p>Every order begins with a real potato, washed and ready.</p></li>
+          <li><h3>Cut three ways</h3><p>House special, Belgian thick cut or skin-on. Pick your crunch.</p></li>
+          <li><h3>Load it up</h3><p>Cheese sauce, chicken, beef, mushrooms, parsley and a drizzle on top.</p></li>
+          <li><h3>Boxed and hot</h3><p>Into the blue Aalu box, ready at the counter or brought to your car.</p></li>
+        </ol>
+      </div>
+      <div class="pills" id="pills"><b class="on">1</b><b>2</b><b>3</b><b>4</b></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" data-bg="butter">
+    <h2 class="mega md">The menu</h2>
+    <p class="lead">Simple, relatable and very potato.</p>
+    <div class="stickers">
+      <article class="sticker"><h3>Fries</h3><ul><li>House special</li><li>Belgian thick cut</li><li>Skin-on</li></ul></article>
+      <article class="sticker blue"><h3>Loaded bowls</h3><ul><li>Garlic butter parsley fries</li><li>Garlic mushroom cheese</li><li>Chicken cheese loaded</li><li>Beef smash loaded</li><li>Kumpir loaded baked potato</li></ul></article>
+      <article class="sticker"><h3>Sides</h3><ul><li>Nashville mozzarella sticks</li><li>Mild mozzarella sticks</li><li>Onion rings</li></ul></article>
+      <article class="sticker navy"><span class="soon">Up next</span><h3>Burgers</h3><p>“We make burgers too.” Coming soon to the menu.</p></article>
+    </div>
+    <a class="chunk big center" href="order.html">Start an order</a>
+  </section>
+
+  <section class="visit" id="visit" data-bg="navy">
+    <svg class="spark s6" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 9 15 11 23 12C15 13 13 15 12 23C11 15 9 13 1 12C9 11 11 9 12 1Z"/></svg>
+    <h2 class="mega md yellow">Aalu ghar tak abhi nahi aa sakta…</h2>
+    <p class="lead">…but you can come to Aalu.</p>
+    <div class="tiles">
+      <div class="tile"><span>Where</span><b>DHA Phase 8, Karachi</b></div>
+      <div class="tile"><span>How</span><b>Dine-in and takeaway</b></div>
+      <div class="tile"><span>Pay</span><b>Apple Pay accepted</b></div>
+      <div class="tile"><span>Delivery</span><b>Coming soon, InshAllah</b></div>
+    </div>
+    <div class="row">
+      <a class="chunk big" href="order.html">Order for pickup</a>
+      <a class="chunk big ghost" href="https://www.instagram.com/aalu_co/">Follow @aalu_co</a>
+    </div>
+  </section>
+
+  <footer class="foot" data-bg="sky">
+    <img src="assets/aalu-logo.png" alt="Aalu" width="937" height="316">
+    <p class="sign">— Team Aalu :)</p>
+    <p class="fine">Karachi, for now. Prototype site, details may change.</p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
