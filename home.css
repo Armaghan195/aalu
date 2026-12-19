@@ -127,6 +127,9 @@ main{position:relative;z-index:2}
 .foot{text-align:center;padding:110px var(--gut) calc(60px + env(safe-area-inset-bottom,0px))}
 .foot img{width:min(64vw,380px);height:auto}
 .sign{font-family:Fredoka,sans-serif;font-weight:600;font-size:28px;margin:10px 0 6px}
+.credit{margin:22px 0 0;font-size:15px;font-weight:800}
+.credit a{display:inline-block;margin-left:4px;padding:4px 12px;border-radius:99px;background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:0 3px 0 var(--navy);text-decoration:none;font-family:Fredoka,sans-serif;font-weight:700;transition:transform .15s}
+.credit a:hover{transform:translateY(-2px) rotate(-2deg)}
 
 /* ---------- mobile ---------- */
 @media (max-width:760px){
