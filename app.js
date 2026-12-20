@@ -126,17 +126,22 @@ function rings() {
   const pos = [[58, 82], [100, 80], [80, 62], [56, 50], [104, 48], [80, 30]];
   return carton(pos.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#cf8a35" stroke-width="11"/><circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#f1bd5e" stroke-width="5"/><path d="M${x - 12} ${y - 8} a14 14 0 0 1 10 -7" stroke="#fde7a8" stroke-width="2.5" fill="none" stroke-linecap="round"/>`).join(''));
 }
-function burger() {
-  return `${SHADOW(80, 146, 52)}
-  <rect x="30" y="112" width="100" height="26" rx="12" fill="#df963d"/>
-  <rect x="26" y="98" width="108" height="16" rx="8" fill="#6a3621"/>
-  <path d="M28 98 L132 98 L120 108 L108 98 L96 110 L84 98 L72 108 L60 98 L48 110 Z" fill="#f5b335"/>
-  <path d="M24 92 q8 8 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 L136 98 L24 98Z" fill="#6fb24a"/>
-  <path d="M28 90 Q28 40 80 40 Q132 40 132 90Z" fill="#e7a24a"/>
-  <path d="M104 46 Q132 56 132 90 L112 90 Q116 62 104 46Z" fill="#cf8a35"/>
-  <path d="M44 66 Q50 52 64 48" stroke="#f6c77e" stroke-width="5" fill="none" stroke-linecap="round"/>
-  ${[[60, 60], [80, 54], [98, 62], [70, 72], [90, 74], [52, 78], [110, 76]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" fill="#fff3d6"/>`).join('')}
-  <circle cx="128" cy="40" r="20" fill="#0e2a47"/><text x="128" y="49" font-family="Fredoka, sans-serif" font-weight="600" font-size="26" fill="#fce27a" text-anchor="middle">?</text>`;
+function burger(v = 'oklahoma') {
+  const out = []; let y = 138;
+  const add = (h, fn) => { y -= h; out.push(fn(y, h)); };
+  const bun = '#f2b545', bunDk = '#d9952c';
+  add(20, (y, h) => `<path d="M30 ${y} H130 Q131 ${y + h} 118 ${y + h} H42 Q29 ${y + h} 30 ${y}Z" fill="${bunDk}"/><rect x="30" y="${y}" width="100" height="6" rx="3" fill="${bun}"/>`);
+  const patty = (y, h) => `<rect x="23" y="${y}" width="114" height="${h}" rx="${h / 2}" fill="#6a3621"/>${[30, 46, 62, 78, 94, 110, 126].map((x, i) => `<circle cx="${x}" cy="${y + (i % 2 ? 2 : h - 2)}" r="3.2" fill="#4a2414"/>`).join('')}<path d="M34 ${y + 4} H124" stroke="#8a4a2b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 9"/>`;
+  const cheese = (y) => `<path d="M24 ${y} H136 L130 ${y + 5} L121 ${y + 17} L112 ${y + 5} H60 L50 ${y + 19} L41 ${y + 5} L30 ${y + 5}Z" fill="#f7b733"/><path d="M28 ${y + 1.5} H132" stroke="#fbd77a" stroke-width="2" stroke-linecap="round"/>`;
+  const onions = (y) => `<path d="M30 ${y + 3} q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#b8763b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 ${y + 1} q6 6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#e2b77d" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const mush = (y) => `<path d="M26 ${y + 3} Q80 ${y - 3} 134 ${y + 3} L132 ${y + 8} q-3 11 -6 0 L102 ${y + 8} q-3 15 -6 0 L66 ${y + 8} q-3 12 -6 0 L34 ${y + 8}Z" fill="#ecd9b0"/>${[[46, 1], [74, 0], [104, 1], [122, 0]].map(([x, k]) => `<path d="M${x - 6} ${y + 4 + k} a6 5 0 0 1 12 0Z" fill="#8a6447"/><rect x="${x - 2}" y="${y + 4 + k}" width="4" height="3" fill="#d6b48a"/>`).join('')}`;
+  const special = (y) => `<path d="M30 ${y + 2} l10 5 l10 -5 l10 5 l10 -5 l10 5 l10 -5 l10 5 l10 -5 l10 5 l10 -5" stroke="#ef7f55" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (v === 'special') { add(13, patty); add(4, cheese); add(13, patty); add(4, cheese); add(6, mush); out.push(special(y - 1)); }
+  else if (v === 'mushroom') { add(14, patty); add(4, cheese); add(10, y0 => mush(y0 + 3)); }
+  else { add(14, patty); add(4, cheese); add(5, onions); }
+  const b = y + 1, top = b - (v === 'special' ? 40 : 44);
+  out.push(`<path d="M26 ${b} Q26 ${top} 80 ${top} Q134 ${top} 134 ${b}Z" fill="${bun}"/><path d="M106 ${top + 6} Q134 ${top + 16} 134 ${b} L114 ${b} Q118 ${top + 22} 106 ${top + 6}Z" fill="${bunDk}"/><path d="M42 ${b - 18} Q46 ${top + 10} 64 ${top + 6}" stroke="#fbe0a0" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  return `${SHADOW(80, 146, 56)}${out.join('')}`;
 }
 const svg = s => `<svg viewBox="0 0 160 160" aria-hidden="true">${s}</svg>`;
 function art(key) {
@@ -147,6 +152,7 @@ function art(key) {
   if (t === 'sticks') return svg(carton(sticks(17, v === 'hot' ? { w: 15, count: 6, spread: 28, top: 14, fill: '#d85a2c', edge: '#a8381a', tip: '#f08a54', crumbs: true } : { w: 15, count: 6, spread: 28, top: 14, fill: '#e9a842', edge: '#c07d24', tip: '#f6cd7c', crumbs: true }) + '<path d="M88 22 q4 -10 -2 -18" stroke="#fff6dc" stroke-width="6" fill="none" stroke-linecap="round"/>'));
   if (t === 'rings') return svg(rings());
   if (t === 'dip') return svg(dipCup((DIPS.find(d => d.id === v) || DIPS[0]).color));
+  if (t === 'burger') return svg(burger(v));
   return svg(burger());
 }
 function scene() {
@@ -178,15 +184,16 @@ const G = {
   dips: { id: 'dips', label: 'Add dips', max: 3, opts: DIPS.map(({ id, label, price }) => ({ id, label, price })) },
   extra: { id: 'extra', label: 'Extras', opts: [{ id: 'cheese', label: 'Cheese sauce', price: 150 }, { id: 'jalapeno', label: 'Jalapeños', price: 80 }, { id: 'peri', label: 'Peri peri dust', price: 60 }] },
   load: { id: 'load', label: 'Load it up', opts: [{ id: 'xcheese', label: 'Extra cheese', price: 150 }, { id: 'corn', label: 'Sweet corn', price: 80 }, { id: 'jal', label: 'Jalapeños', price: 80 }, { id: 'olive', label: 'Olives', price: 100 }] },
+  bx: { id: 'bx', label: 'Make it yours', opts: [{ id: 'patty', label: 'Extra patty', price: 400 }, { id: 'slice', label: 'Extra cheese slice', price: 100 }, { id: 'fries', label: 'Add house fries', price: 350 }] },
   pcs: { id: 'pcs', label: 'How many', one: true, opts: [{ id: '6', label: '6 pieces', price: 0 }, { id: '10', label: '10 pieces', price: 350 }] }
 };
 const DEFAULTS = ['reg', '6', 'house'];
 const CATS = [
   { id: 'fries', name: 'Fries', sub: 'Three cuts, so you have variety.' },
+  { id: 'burgers', name: 'Burgers', sub: 'Smashed patties in a pillowy potato bun. New on the menu.' },
   { id: 'bowls', name: 'Loaded bowls', sub: 'Four preset bowls and a loaded baked potato.' },
   { id: 'sides', name: 'Sides', sub: 'Crunchy things for the table.' },
-  { id: 'dips', name: 'Dips', sub: 'Every aalu deserves a dip.' },
-  { id: 'burgers', name: 'Burgers', sub: 'Up next. We’re getting them just right.' }
+  { id: 'dips', name: 'Dips', sub: 'Every aalu deserves a dip.' }
 ];
 const FG = ['size', 'dips', 'extra'], BG = ['cut', 'size', 'dips', 'extra'];
 const MENU = [
@@ -202,7 +209,9 @@ const MENU = [
   { id: 'mild', cat: 'sides', name: 'Mild mozzarella sticks', d: 'Golden crumb, gooey middle, no heat.', p: 750, art: 'sticks:mild', g: ['pcs', 'dips'] },
   { id: 'rings', cat: 'sides', name: 'Onion rings', d: 'Thick rings in a crisp golden batter.', p: 590, art: 'rings', g: ['dips'] },
   ...DIPS.map(x => ({ id: 'dip-' + x.id, cat: 'dips', name: x.label, d: 'A generous cup for dipping.', p: x.price, art: 'dip:' + x.id, g: [] })),
-  { id: 'burger', cat: 'burgers', name: 'Aalu burgers', d: 'Soft buns and juicy patties are on the way. Leave your number and we’ll tell you the day they land.', soon: true, art: 'burger', g: [] }
+  { id: 'oklahoma', cat: 'burgers', name: 'Oklahoma Burger', d: 'Your classic beef burger: a smashed patty with grilled onions and cheese in a pillowy potato bun.', p: 990, tag: 'New', art: 'burger:oklahoma', g: ['bx', 'dips'] },
+  { id: 'melt', cat: 'burgers', name: 'Mushroom Melt', d: 'Creamy mushroom sauce dripping over our smashed patty, with a slice of cheese and our potato bun.', p: 1150, art: 'burger:mushroom', g: ['bx', 'dips'] },
+  { id: 'special', cat: 'burgers', name: 'The Special One', d: 'A double patty with cheese, mushroom sauce and our special sauce, packed into our potato bun.', p: 1590, tag: 'Double patty', art: 'burger:special', g: ['bx', 'dips'] }
 ];
 const byId = Object.fromEntries(MENU.map(m => [m.id, m]));
 

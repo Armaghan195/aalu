@@ -280,6 +280,14 @@ function init3d() {
   const stage = new T.Group(); heroRig.add(stage);
   const products = [];
   { const g = new T.Group(); g.add(cartonWith(friesFill)); const d = dip(C.pink); d.position.set(1.0, -.36, .55); g.add(d); products.push(g); }
+  { const g = new T.Group(), b = new T.Group(); g.add(b); b.scale.setScalar(.95);
+    const bun = 0xf2b545, lay = (geo, col, y, ol = .03) => { const m = M(geo, col, ol); m.position.y = y; b.add(m); return m; };
+    lay(new T.CylinderGeometry(.95, .86, .34, 40), bun, -.42);
+    const patty = lay(new T.CylinderGeometry(1.1, 1.08, .24, 14), C.beef, -.13); patty.rotation.y = .2;
+    const ch = lay(new T.BoxGeometry(1.62, .05, 1.62), C.cheese, .01, .02); ch.rotation.y = Math.PI / 4;
+    for (let i = 0; i < 7; i++) { const o = new T.Mesh(new T.TorusGeometry(.2 + (i % 3) * .06, .035, 6, 16, Math.PI * 1.3), tm(0xc98a4b)); const a = i * .9; o.position.set(Math.cos(a) * .62, .05, Math.sin(a) * .62); o.rotation.set(Math.PI / 2, 0, a); b.add(o); }
+    const top = lay(new T.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), bun, .06); top.scale.set(1, .95, 1);
+    const d = dip(C.white); d.position.set(1.15, -.36, .5); g.add(d); products.push(g); }
   { const g = new T.Group(); const t = trayWith('beef', true); t.g.scale.setScalar(.82); t.g.position.y = -.39; g.add(t.g); products.push(g); }
   { const g = new T.Group(); g.add(cartonWith(sticksFill)); for (let i = 0; i < 3; i++) { const rg = M(G.ring, C.ring, .025); rg.position.set(1.08 + i * .05, -.47 + i * .22, .35 - i * .04); rg.rotation.x = Math.PI / 2 + (i - 1) * .12; g.add(rg); } const d = dip(C.mustard); d.position.set(-1.05, -.36, .5); g.add(d); products.push(g); }
   products.forEach((p, i) => { p.visible = i === 0; stage.add(p); });

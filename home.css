@@ -109,6 +109,7 @@ main{position:relative;z-index:2}
 .sticker.blue{background:var(--sky)}
 .sticker.navy{background:var(--navy);color:#fff;box-shadow:0 8px 0 var(--deep);border-color:var(--deep)}
 .sticker.navy p{margin:0;font-weight:700}
+.sticker p.small{margin-top:12px;font-size:15px;opacity:.85}
 .soon{position:absolute;top:-16px;right:18px;background:var(--butter);color:var(--navy);border:3px solid var(--deep);border-radius:99px;padding:2px 14px;font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;transform:rotate(6deg)}
 
 /* ---------- visit ---------- */
