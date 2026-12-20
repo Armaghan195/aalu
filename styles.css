@@ -127,6 +127,9 @@ h1 span{display:inline-block}
 .vcard{background:var(--card);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
 .vcard h2{font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:600;margin:0}
 .addr{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;margin:8px 0 4px}
+.vcard address{font-style:normal;font-weight:700;margin:0 0 14px;line-height:1.45}
+.btn.maps{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;text-decoration:none}
+.btn.maps svg{width:18px;height:18px;fill:currentColor}
 .facts{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
 .facts li{background:var(--soft);border-radius:16px;padding:12px 14px;display:grid;gap:2px}
 .facts span{font-size:15px;color:var(--muted)}

@@ -118,6 +118,12 @@ main{position:relative;z-index:2}
 .tile{background:#14395f;border:3px solid var(--deep);border-radius:22px;box-shadow:0 6px 0 var(--deep);padding:18px 20px;display:grid;gap:4px}
 .tile span{color:var(--butter);font-weight:800;font-size:15px}
 .tile b{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(20px,2vw,25px);line-height:1.15}
+.tile.where{grid-column:1/-1;color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.tile.where:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--deep)}
+.tile.where:focus-visible{outline-color:var(--butter)}
+.tile address{font-style:normal;font-weight:700;font-size:16px;opacity:.9}
+.maplink{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px 6px 10px;border-radius:99px;background:var(--butter);color:var(--navy);border:2px solid var(--deep);font-style:normal;font-family:Fredoka,sans-serif;font-weight:700;font-size:16px}
+.maplink svg{width:18px;height:18px;fill:currentColor}
 .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
 .visit .chunk{border-color:var(--deep);box-shadow:0 5px 0 var(--deep)}
 .visit .chunk:first-child{background:var(--butter)}
